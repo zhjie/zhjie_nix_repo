@@ -1,29 +1,33 @@
 {
   "patches": {
     "fix-ns-scroll-crash": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/patches/emacs-31/fix-ns-scroll-crash.patch",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/patches/emacs-31/fix-ns-scroll-crash.patch",
       "hash": "sha256-syC9un5Vy1+bmBWIc+TEwTCM/nfPIxd4IhWYdEfP4qE="
     },
     "system-appearance": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/patches/emacs-31/system-appearance.patch",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/patches/emacs-31/system-appearance.patch",
       "hash": "sha256-4+2U+4+2tpuaThNJfZOjy1JPnneGcsoge9r+WpgNDko="
     },
     "round-undecorated-frame": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/patches/emacs-31/round-undecorated-frame.patch",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/patches/emacs-31/round-undecorated-frame.patch",
       "hash": "sha256-KCMEvJzN1OkwFYoMLpZghvdeoO1Ckcxk3Mo19YAf850="
     },
     "fix-ns-x-colors": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/patches/emacs-31/fix-ns-x-colors.patch",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/patches/emacs-31/fix-ns-x-colors.patch",
       "hash": "sha256-oe3DFgEXwp0cZJl+ufWqTonaeWSliikTRsVDNbcy4Yw="
+    },
+    "fix-ns-appdefined-window": {
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/patches/emacs-31/fix-ns-appdefined-window.patch",
+      "hash": "sha256-OzE5NCneQ1TQwGUMBhW/FSJJsoJ+EiTX0Ot0WSvVxfc="
     }
   },
   "icon": {
     "icns": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/community/icons/dragon-plus/icon.icns",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/community/icons/dragon-plus/icon.icns",
       "hash": "sha256-Ac5A3rcPk5Tu8cxejtqTb6c/gMTAq5lkJUffAH0wFuk="
     },
     "assets": {
-      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/8da4d9bee657e392aab493b0281b91edd9d9196e/community/icons/dragon-plus/Assets.car",
+      "url": "https://raw.githubusercontent.com/d12frosted/homebrew-emacs-plus/1a32eae7bbefb017ba4ca1d5aab476ac81357391/community/icons/dragon-plus/Assets.car",
       "hash": "sha256-m/OW5n2ng2RRCseLaHbELiC5aEivbhwLn8R0b2K/nO4="
     }
   }

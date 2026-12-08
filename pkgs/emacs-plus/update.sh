@@ -13,6 +13,7 @@ PATCHES=(
   "system-appearance"
   "round-undecorated-frame"
   "fix-ns-x-colors"
+  "fix-ns-appdefined-window"
 )
 
 PATCHES_REPO_URL="https://github.com/d12frosted/homebrew-emacs-plus.git"
