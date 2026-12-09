@@ -5,9 +5,6 @@
 | Package | Local | Upstream | Status/Action | Maintenance |
 | :--- | :--- | :--- | :--- | :--- |
 | [emacs-plus](https://github.com/d12frosted/homebrew-emacs-plus) | Patch hashes | Patch sources | Refresh hashes | Auto |
-| [leanclient](https://github.com/oOo0oOo/leanclient) | 0.13.2 | 0.13.2 | Up to date | Auto |
-| [mcp](https://github.com/modelcontextprotocol/python-sdk) | 2.3.0 | 2.3.0 | Up to date | Auto |
-| [lean-lsp-mcp](https://github.com/oOo0oOo/lean-lsp-mcp) | 0.33.0 | 0.33.0 | Up to date | Auto |
 | [qterm](https://github.com/qterm/qterm) | 0.8.2 | 0.8.2 | Up to date | Auto |
 | [gpu-unlock-ada](https://github.com/JustAResearcher/gpu-unlock-ada) | 1.1.1 | 1.1.1 | Up to date | Auto |
 | [roon-server](https://roonlabs.com) | 2.75.1727 | 2.75.1727 | Up to date | Auto |

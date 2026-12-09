@@ -18,21 +18,21 @@ usage() {
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --dry-run)
-      DRY_RUN=1
-      ;;
-    --readme-only)
-      README_ONLY=1
-      ;;
-    -h|--help)
-      usage
-      exit 0
-      ;;
-    *)
-      printf 'Error: unknown argument: %s\n' "$1" >&2
-      usage >&2
-      exit 2
-      ;;
+  --dry-run)
+    DRY_RUN=1
+    ;;
+  --readme-only)
+    README_ONLY=1
+    ;;
+  -h | --help)
+    usage
+    exit 0
+    ;;
+  *)
+    printf 'Error: unknown argument: %s\n' "$1" >&2
+    usage >&2
+    exit 2
+    ;;
   esac
   shift
 done
@@ -45,9 +45,6 @@ fi
 # name | package directory | flake attribute | upstream checker | checker argument | maintenance
 PACKAGES=(
   "emacs-plus|emacs-plus|emacs-plus|patches||Auto"
-  "leanclient|leanclient|leanclient|git-tag-v|https://github.com/oOo0oOo/leanclient.git|Auto"
-  "mcp|mcp|mcp|git-tag-v|https://github.com/modelcontextprotocol/python-sdk.git|Auto"
-  "lean-lsp-mcp|lean-lsp-mcp|lean-lsp-mcp|git-tag-v|https://github.com/oOo0oOo/lean-lsp-mcp.git|Auto"
   "qterm|qterm|qterm|git-tag|https://github.com/qterm/qterm.git|Auto"
   "gpu-unlock-ada|gpu-unlock-ada|gpu-unlock-ada|git-tag-v|https://github.com/JustAResearcher/gpu-unlock-ada.git|Auto"
   "roon-server|roonserver|roon-server|roon||Auto"
@@ -68,12 +65,12 @@ package_field() {
 $row
 EOF
   case "$index" in
-    0) printf '%s\n' "$f0" ;;
-    1) printf '%s\n' "$f1" ;;
-    2) printf '%s\n' "$f2" ;;
-    3) printf '%s\n' "$f3" ;;
-    4) printf '%s\n' "$f4" ;;
-    5) printf '%s\n' "$f5" ;;
+  0) printf '%s\n' "$f0" ;;
+  1) printf '%s\n' "$f1" ;;
+  2) printf '%s\n' "$f2" ;;
+  3) printf '%s\n' "$f3" ;;
+  4) printf '%s\n' "$f4" ;;
+  5) printf '%s\n' "$f5" ;;
   esac
 }
 
@@ -105,10 +102,10 @@ latest_npm() {
 latest_git_tag() {
   local url="$1"
   local prefix="$2"
-  git ls-remote --tags --refs "$url" "refs/tags/${prefix}*" \
-    | sed -nE "s#^([^[:space:]]+)[[:space:]]+refs/tags/${prefix}([0-9]+(\.[0-9]+)*)\$#\1\t\2#p" \
-    | sort -t$'\t' -k2,2V \
-    | tail -n1
+  git ls-remote --tags --refs "$url" "refs/tags/${prefix}*" |
+    sed -nE "s#^([^[:space:]]+)[[:space:]]+refs/tags/${prefix}([0-9]+(\.[0-9]+)*)\$#\1\t\2#p" |
+    sort -t$'\t' -k2,2V |
+    tail -n1
 }
 
 latest_el_head() {
@@ -154,9 +151,9 @@ latest_roon() {
 
 latest_acp_registry() {
   local url="$1"
-  curl -fsSL "$url" \
-    | jq -r '.distribution.binary."darwin-aarch64".archive' \
-    | sed -nE 's/.*agy_acp_server_([0-9A-Za-z_]+)-.*/\1/p'
+  curl -fsSL "$url" |
+    jq -r '.distribution.binary."darwin-aarch64".archive' |
+    sed -nE 's/.*agy_acp_server_([0-9A-Za-z_]+)-.*/\1/p'
 }
 
 check_package() {
@@ -178,63 +175,63 @@ check_package() {
   status="Error checking upstream"
 
   case "$checker" in
-    npm)
-      if upstream_version="$(latest_npm "$arg" 2>/dev/null)"; then
-        status="Update available"
-        [ "$local_version" = "$upstream_version" ] && status="Up to date"
-      fi
-      ;;
-    git-tag)
-      if latest_line="$(latest_git_tag "$arg" "" 2>/dev/null)" && [ -n "$latest_line" ]; then
-        upstream_rev="${latest_line%%$'\t'*}"
-        upstream_version="${latest_line##*$'\t'}"
-        status="Update available"
-        [ "$local_version" = "$upstream_version" ] && status="Up to date"
-      fi
-      ;;
-    git-tag-v)
-      if latest_line="$(latest_git_tag "$arg" "v" 2>/dev/null)" && [ -n "$latest_line" ]; then
-        upstream_rev="${latest_line%%$'\t'*}"
-        upstream_version="${latest_line##*$'\t'}"
-        status="Update available"
-        [ "$local_version" = "$upstream_version" ] && status="Up to date"
-      fi
-      ;;
-    el-head)
-      if latest_line="$(latest_el_head "$arg" 2>/dev/null)" && [ -n "$latest_line" ]; then
-        upstream_rev="${latest_line%%$'\t'*}"
-        upstream_version="${latest_line##*$'\t'}"
-        status="Update available"
-        [ "$local_rev" = "$upstream_rev" ] && status="Up to date"
-      fi
-      ;;
-    roon)
-      if upstream_version="$(latest_roon 2>/dev/null)"; then
-        status="Update available"
-        [ "$local_version" = "$upstream_version" ] && status="Up to date"
-      fi
-      ;;
-    acp-registry)
-      if upstream_version="$(latest_acp_registry "$arg" 2>/dev/null)"; then
-        status="Update available"
-        [ "$local_version" = "$upstream_version" ] && status="Up to date"
-      fi
-      ;;
-    patches)
-      local_version="$(hashes_version "$dir" "Patch hashes")"
-      upstream_version="Patch sources"
-      status="Refresh hashes"
-      ;;
-    nixpkgs)
-      local_version="$(nix eval --raw "$ROOT#packages.${SYSTEM}.${attr}.version" 2>/dev/null || echo "Unknown")"
-      upstream_version="Nixpkgs"
-      status="Up to date"
-      ;;
-    manual)
-      local_version="$arg"
-      upstream_version="Manual"
-      status="Manual"
-      ;;
+  npm)
+    if upstream_version="$(latest_npm "$arg" 2>/dev/null)"; then
+      status="Update available"
+      [ "$local_version" = "$upstream_version" ] && status="Up to date"
+    fi
+    ;;
+  git-tag)
+    if latest_line="$(latest_git_tag "$arg" "" 2>/dev/null)" && [ -n "$latest_line" ]; then
+      upstream_rev="${latest_line%%$'\t'*}"
+      upstream_version="${latest_line##*$'\t'}"
+      status="Update available"
+      [ "$local_version" = "$upstream_version" ] && status="Up to date"
+    fi
+    ;;
+  git-tag-v)
+    if latest_line="$(latest_git_tag "$arg" "v" 2>/dev/null)" && [ -n "$latest_line" ]; then
+      upstream_rev="${latest_line%%$'\t'*}"
+      upstream_version="${latest_line##*$'\t'}"
+      status="Update available"
+      [ "$local_version" = "$upstream_version" ] && status="Up to date"
+    fi
+    ;;
+  el-head)
+    if latest_line="$(latest_el_head "$arg" 2>/dev/null)" && [ -n "$latest_line" ]; then
+      upstream_rev="${latest_line%%$'\t'*}"
+      upstream_version="${latest_line##*$'\t'}"
+      status="Update available"
+      [ "$local_rev" = "$upstream_rev" ] && status="Up to date"
+    fi
+    ;;
+  roon)
+    if upstream_version="$(latest_roon 2>/dev/null)"; then
+      status="Update available"
+      [ "$local_version" = "$upstream_version" ] && status="Up to date"
+    fi
+    ;;
+  acp-registry)
+    if upstream_version="$(latest_acp_registry "$arg" 2>/dev/null)"; then
+      status="Update available"
+      [ "$local_version" = "$upstream_version" ] && status="Up to date"
+    fi
+    ;;
+  patches)
+    local_version="$(hashes_version "$dir" "Patch hashes")"
+    upstream_version="Patch sources"
+    status="Refresh hashes"
+    ;;
+  nixpkgs)
+    local_version="$(nix eval --raw "$ROOT#packages.${SYSTEM}.${attr}.version" 2>/dev/null || echo "Unknown")"
+    upstream_version="Nixpkgs"
+    status="Up to date"
+    ;;
+  manual)
+    local_version="$arg"
+    upstream_version="Manual"
+    status="Manual"
+    ;;
   esac
 
   if [ "$DRY_RUN" -eq 1 ] && [ "$status" = "Update available" ]; then
@@ -331,7 +328,7 @@ write_readme() {
         "${RESULT_STATUS[$i]}" \
         "${RESULT_MAINTENANCE[$i]}"
     done
-  } > "$tmp"
+  } >"$tmp"
   mv "$tmp" "$README_FILE"
   printf '\n==> Updated README.md\n'
 }
@@ -356,10 +353,7 @@ verify_flake() {
 
   printf '\n==> Verifying dry-run builds on %s\n' "$SYSTEM"
   nix build --dry-run \
-    "$ROOT#packages.${SYSTEM}.emacs-plus" \
-    "$ROOT#packages.${SYSTEM}.leanclient" \
-    "$ROOT#packages.${SYSTEM}.lean-lsp-mcp" \
-    "$ROOT#packages.${SYSTEM}.mcp"
+    "$ROOT#packages.${SYSTEM}.emacs-plus"
 
   if [ "$SYSTEM" = "x86_64-linux" ]; then
     nix build --dry-run \
