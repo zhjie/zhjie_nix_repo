@@ -26,10 +26,15 @@
         };
       in
       {
-        packages = rec {
-          emacs-plus = pkgs.callPackage ./pkgs/emacs-plus { };
-          emacs-client = pkgs.callPackage ./pkgs/emacs-client { };
-        }
+        packages = (
+          if pkgs.stdenv.hostPlatform.isDarwin then
+            {
+              emacs-plus = pkgs.callPackage ./pkgs/emacs-plus { };
+              emacs-client = pkgs.callPackage ./pkgs/emacs-client { };
+            }
+          else
+            { }
+        )
         // (
           if system == "x86_64-linux" then
             {
