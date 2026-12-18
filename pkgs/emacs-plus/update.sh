@@ -9,11 +9,12 @@ HASHES_FILE="$SCRIPT_DIR/hashes.json"
 
 EMACS_VERSION="31"
 PATCHES=(
-  "fix-ns-scroll-crash"
-  "system-appearance"
-  "round-undecorated-frame"
-  "fix-ns-x-colors"
   "fix-ns-appdefined-window"
+  "fix-ns-launch-focus"
+  "fix-ns-scroll-crash"
+  "fix-ns-x-colors"
+  "round-undecorated-frame"
+  "system-appearance"
 )
 
 PATCHES_REPO_URL="https://github.com/d12frosted/homebrew-emacs-plus.git"
