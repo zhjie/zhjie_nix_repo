@@ -2,7 +2,7 @@
   description = "zhjie's personal nix packages";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -26,27 +26,28 @@
         };
       in
       {
-        packages = (
-          if pkgs.stdenv.hostPlatform.isDarwin then
-            {
-              emacs-plus = pkgs.callPackage ./pkgs/emacs-plus { };
-              emacs-client = pkgs.callPackage ./pkgs/emacs-client { };
-            }
-          else
-            { }
-        )
-        // (
-          if system == "x86_64-linux" then
-            {
-              qterm = pkgs.callPackage ./pkgs/qterm { };
-              roon-server = pkgs.callPackage ./pkgs/roonserver { };
-              gnomeExtensions.keyd = pkgs.callPackage ./pkgs/gnome-shell-extension-keyd { };
-              gpu-unlock-ada = pkgs.callPackage ./pkgs/gpu-unlock-ada { };
-              gpu-unlock-ada-firmware = (pkgs.callPackage ./pkgs/gpu-unlock-ada { }).firmware;
-            }
-          else
-            { }
-        );
+        packages =
+          (
+            if pkgs.stdenv.hostPlatform.isDarwin then
+              {
+                emacs-plus = pkgs.callPackage ./pkgs/emacs-plus { };
+                emacs-client = pkgs.callPackage ./pkgs/emacs-client { };
+              }
+            else
+              { }
+          )
+          // (
+            if system == "x86_64-linux" then
+              {
+                qterm = pkgs.callPackage ./pkgs/qterm { };
+                roon-server = pkgs.callPackage ./pkgs/roonserver { };
+                gnomeExtensions.keyd = pkgs.callPackage ./pkgs/gnome-shell-extension-keyd { };
+                gpu-unlock-ada = pkgs.callPackage ./pkgs/gpu-unlock-ada { };
+                gpu-unlock-ada-firmware = (pkgs.callPackage ./pkgs/gpu-unlock-ada { }).firmware;
+              }
+            else
+              { }
+          );
       }
     )
     // {
