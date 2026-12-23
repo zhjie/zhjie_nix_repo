@@ -11,6 +11,7 @@ EMACS_VERSION="31"
 PATCHES=(
   "fix-ns-appdefined-window"
   "fix-ns-launch-focus"
+  "fix-ns-layout-crash"
   "fix-ns-scroll-crash"
   "fix-ns-x-colors"
   "round-undecorated-frame"
@@ -82,7 +83,7 @@ for i in "${!PATCHES[@]}"; do
     echo "Failed to prefetch normalized fetchpatch hash for $patch" >&2
     exit 1
   fi
-  
+
   if [ $i -ne 0 ]; then
     PATCHES_JSON+=$',\n'
   fi
@@ -112,7 +113,7 @@ if [ -n "$EXISTING_PATCHES_REV" ]; then
       break
     fi
   done
-  
+
   if [ "$ALL_MATCH" -eq 1 ]; then
     existing_count=$(jq '.patches | length' "$HASHES_FILE" || true)
     if [ "$existing_count" -ne "${#PATCHES[@]}" ]; then
@@ -152,6 +153,6 @@ jq -n \
       icns: { url: $icns_url, hash: $icns_hash },
       assets: { url: $assets_url, hash: $assets_hash }
     }
-  }' > "$HASHES_FILE"
+  }' >"$HASHES_FILE"
 
 echo "Updated hashes.json successfully!"
